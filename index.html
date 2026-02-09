@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI",sans-serif; }
+
+body {
+  height:100vh;
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffd1ff,#ffdde1);
+  background-size:400% 400%;
+  animation:bg 15s ease infinite;
+  overflow:hidden;
+}
+
+@keyframes bg {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* Hearts */
+.heart{position:absolute;font-size:1.8rem;animation:float 7s linear infinite;opacity:.8;}
+@keyframes float{from{transform:translateY(100vh);opacity:0}to{transform:translateY(-120px);opacity:1}}
+
+/* Card */
+.card{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:420px;max-width:90%;background:rgba(255,255,255,0.96);
+  padding:2.2rem;border-radius:25px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.3);z-index:20;
+}
+
+h1{color:#ff1a75;}
+p{font-size:1.1rem;line-height:1.5;min-height:70px;}
+.buttons{display:flex;justify-content:center;gap:15px;margin-top:10px;}
+button{padding:12px 28px;border-radius:25px;border:none;font-size:1.1rem;cursor:pointer;}
+#yesBtn{background:#ff4d6d;color:white;}
+#noBtn{background:#ddd;}
+.fade{animation:fade 1s forwards;}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Photos */
+.bg-photo{
+  position:absolute;
+  width:35vw;
+  height:50vh;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 25px 50px rgba(0,0,0,.4);
+  opacity:0;
+  animation:photoIn 1.5s forwards, floatSlow 12s ease-in-out infinite;
+  z-index:5;
+}
+@keyframes photoIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* Celebration text */
+.celebrate{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  z-index:30;background:rgba(255,255,255,0.85);padding:2rem 2.5rem;border-radius:30px;
+  text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.4);animation:pop 1.2s ease forwards;
+}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(0.7);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.celebrate h2{font-size:2rem;color:#ff1a75;}
+.celebrate p{font-size:1.3rem;margin-top:10px;}
+#replayBtn{margin-top:15px;background:#ff4d6d;color:white;padding:10px 22px;border-radius:20px;border:none;font-size:1.1rem;cursor:pointer;}
+</style>
+</head>
+
+<body>
+<audio id="music">
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>💖 Hey Beautiful 💖</h1>
+  <p id="text">I just wanted to remind you how special you are to me.</p>
+  <div class="buttons">
+    <button id="yesBtn">Continue 💌</button>
+    <button id="noBtn">No 🙄</button>
+  </div>
+</div>
+
+<script>
+/* Hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},900);
+
+/* Text flow */
+const messages=["You make every day better and brighter.","Every single day I love you more than the last ❤️","That being said… I have one important question."];
+let step=0;
+const text=document.getElementById("text");
+const card=document.getElementById("card");
+const music=document.getElementById("music");
+
+document.getElementById("yesBtn").onclick=()=>{
+  if(step<messages.length){
+    text.innerText=messages[step];
+    text.classList.add("fade");
+    setTimeout(()=>text.classList.remove("fade"),800);
+    step++;
+  }else showQuestion();
+};
+
+document.getElementById("noBtn").onmouseenter=()=>{document.getElementById("noBtn").style.transform=`translate(${Math.random()*200-100}px,${Math.random()*80-40}px)`};
+
+function showQuestion(){
+  card.innerHTML=`
+    <h1>💘 Will You Be My Valentine? 💘</h1>
+    <div class="buttons">
+      <button id="yesFinal">YES 💖</button>
+      <button id="noFinal">NO 🙄</button>
+    </div>
+  `;
+  document.getElementById("yesFinal").onclick=showFinal;
+  document.getElementById("noFinal").onmouseenter=()=>{document.getElementById("noFinal").style.transform=`translate(${Math.random()*200-100}px,${Math.random()*80-40}px)`};
+}
+
+function showFinal(){
+  music.play();
+  card.remove();
+
+  const positions=[
+    {top:"-5%", left:"-5%"},{top:"-5%", left:"30%"},{top:"-5%", left:"65%"},
+    {top:"35%", left:"-5%"},{top:"35%", left:"30%"},{top:"35%", left:"65%"},
+    {bottom:"-5%", left:"-5%"},{bottom:"-5%", left:"30%"},{bottom:"-5%", left:"65%"}
+  ];
+
+  const photos=[
+    "photo1.jpg","photo2.jpg","photo3.jpg",
+    "photo4.jpg","photo5.jpg","photo6.jpg",
+    "photo7.jpg","photo8.jpg","photo9.jpg"
+  ];
+
+  photos.forEach((src,i)=>{
+    setTimeout(()=>{
+      const img=document.createElement("img");
+      img.src=src;
+      img.className="bg-photo";
+      Object.assign(img.style, positions[i]);
+      img.style.transform += ` rotate(${Math.random()*10-5}deg)`; // slight tilt
+      document.body.appendChild(img);
+    }, i*1500); // slower fade-in
+  });
+
+  setTimeout(()=>{
+    const msg=document.createElement("div");
+    msg.className="celebrate";
+    msg.innerHTML=`
+      <h2>💖 You Said YES 💖</h2>
+      <p>Happy Valentine’s Day!<br>I love you forever Sun ❤️</p>
+      <button id="replayBtn">Replay 💌</button>
+    `;
+    document.body.appendChild(msg);
+    document.getElementById("replayBtn").onclick=()=>{location.reload();}
+  }, 3500);
+}
+</script>
+</body>
+</html>
+
+  
+
